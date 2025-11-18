@@ -1,5 +1,5 @@
 let duck1,duck2,duck3
-let steprame =0;
+let stepframe =0;
 let currentDuck;
 let duckX= 40;
 let duckY= 500;
