@@ -1,12 +1,22 @@
-let duck1,duck2,duck3
+let duck1, duck2, duck3;
+let duckImages = [];
 let currentDuck;
-let duckX= 40;
-let duckY= 650;
+let duckX = 100;
+let duckY = 650;
+
+
+
+let currentFrame = 0;
+let frameDelay = 5;
+
+let isWalking = false;
+let movingLeft = false;
+let movingRight = false;
 //----------------
 let bg;
 //----------------
 let dialogue = [
-  "Oh no! The duck is lost… and it's nearly Christmas.",
+  "Oh no! Long Boi is lost…It's nearly Christmas, and the students have missed him!",
   "It's cold and snowy…",
   "Help Long Boi regain his energy to make it back to the University of York!"
 ];
@@ -18,7 +28,8 @@ function preload() {
    duck2 = loadImage("assets/duck2.png");
     duck3 = loadImage("assets/duck3.png");
       bg =loadImage("assets/bg.png"); // clouds, ground higher, tree green, w ornaments 
-}
+  duckImages=[duck1, duck2, duck3];
+    }
 
 //add snow (star exercise)
 //animtae duck using arrays 
@@ -33,22 +44,53 @@ function setup() {
   createCanvas(700, 800);
   noSmooth()
    textFont("Arial");
+   currentDuck=duckImages[0];
 }
 
 function draw() {
+          //scene setup
   background(22, 39, 117);
   imageMode(CENTER);
-  currentDuck=duck1
-   image(bg,width/2,height/2,700,800)//make snow bigger, xms tree green 
+  image(bg,width/2,height/2,700,800)//make snow bigger, xms tree green 
   image(currentDuck, duckX, duckY,150,150);
 
+updateWalkingStatus();
+animateDuck();
 
   if (showDialogue) {
-    drawDialogueBox();
-  
+   drawDialogueBox();
+
+}
 }
 
-  
+
+
+
+function animateDuck() {
+  if (isWalking) {
+    if (frameCount % frameDelay === 0) {
+      currentFrame = currentFrame === 1 ? 2 : 1; 
+    }
+    currentDuck = duckImages[currentFrame];
+  } else {
+    currentDuck = duckImages[0];  // idle frame
+  }
+}
+
+// --------- MOVEMENT ----------
+function updateWalkingStatus() {//necessary for informing the code to change the frame to make it look like the ducks walking
+  isWalking = movingLeft || movingRight;
+}
+
+function animateDuck() {
+  if (isWalking) {
+    if (frameCount % frameDelay === 0) {
+      currentFrame = currentFrame === 1 ? 2 : 1;
+    }
+    currentDuck = duckImages[currentFrame];
+  } else {
+    currentDuck = duckImages[0];
+  }
 }
   
 function drawDialogueBox() {
@@ -62,16 +104,36 @@ function drawDialogueBox() {
   text(dialogue[dialogueIndex], 40, 740, width - 80);
 
   textSize(14);
-  text("Click to continue…", 40, 775);
+  text("Click to continue…", 40, 795);
 }
+
+
+
 function keyPressed() {
+  
   if (keyCode === LEFT_ARROW) {
     duckX -= 25;
-    return false; 
+  movingLeft = true; 
   }
 
   if (keyCode === RIGHT_ARROW) {
     duckX += 25;
-    updateWalkingFrame();
+  
+    movingRight = true; 
   }
+  updateWalkingStatus();    
 }
+
+
+// I have to define what happens when the Key is released in order to stop te animation cycle from continuing when not moving 
+function keyReleased() {
+  if (keyCode === RIGHT_ARROW) {
+    movingRight = false;
+  }
+  if (keyCode === LEFT_ARROW) {
+    movingLeft = false;
+  }
+
+  
+  updateWalkingStatus();    
+  }
