@@ -6,7 +6,8 @@ let duckY = 650;
 
 
 let currentFrame = 0;
-let frameDelay = 5;
+let frameDelay= 1; //how fast the legs switch
+
 
 let isWalking = false;
 let movingLeft = false;
@@ -68,11 +69,11 @@ animateDuck();
 function animateDuck() {
   if (isWalking) {
     if (frameCount % frameDelay === 0) {
-      currentFrame = currentFrame === 1 ? 2 : 1; 
+      currentFrame = currentFrame === 1 ? 2 : 1;
     }
     currentDuck = duckImages[currentFrame];
   } else {
-    currentDuck = duckImages[0];  // idle frame
+    currentDuck = duckImages[0];  // idle
   }
 }
 
@@ -81,17 +82,7 @@ function updateWalkingStatus() {//necessary for informing the code to change the
   isWalking = movingLeft || movingRight;
 }
 
-function animateDuck() {
-  if (isWalking) {
-    if (frameCount % frameDelay === 0) {
-      currentFrame = currentFrame === 1 ? 2 : 1;
-    }
-    currentDuck = duckImages[currentFrame];
-  } else {
-    currentDuck = duckImages[0];
-  }
-}
-  
+
 function drawDialogueBox() {
   fill(228, 228, 237);
   noStroke();
@@ -111,12 +102,12 @@ function drawDialogueBox() {
 function keyPressed() {
   
   if (keyCode === LEFT_ARROW) {
-    duckX -= 25;
+    duckX -= 30;
   movingLeft = true; 
   }
 
   if (keyCode === RIGHT_ARROW) {
-    duckX += 25;
+    duckX += 30;
   
     movingRight = true; 
   }
