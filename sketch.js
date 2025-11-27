@@ -5,7 +5,6 @@ let duckX = 100;
 let duckY = 650;
 
 
-
 let currentFrame = 0;
 let frameDelay = 5;
 
