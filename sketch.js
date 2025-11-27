@@ -26,10 +26,28 @@ let bg;
 //----------------
 
 let dialogue = [
+//scene 0
   "Oh no! Long Boi is lost…It's nearly Christmas, and the students have missed him!",
-  "It's cold and snowy…",
-  "Help Long Boi regain his energy to make it back to the University of York!"
+  "It's cold and snowy… He must make it back on time! Press the left and right arrow keys to exercise his little legs  ",
+  "Help Long Boi regain his energy by clicking on the food - to make it back to the University of York where he belongs!",
+   "~Click this dialogue box when you have found the food item~",
 
+//scene 1
+  "You've made it! Long Boi has regained energy!",
+  "But the snow has piled up, and it's getting darker ever since he left town on his way to Uni of York, making it harder to see his energy boost!",
+  "Find the food item so that the road ahead is clearer!", //hide behind a tree
+"~Click this dialogue box when you have found the food item~",
+
+//scene 2
+"Amazing!",
+"Long boi was lost in the forest area far far away from home, but you've helped him recover!",
+"He used your help to redirect himself to the Uni campus! ",
+"We're so close to home!Just find the hidden bit of lunch a student has left  somewhere!",
+
+//scene 3
+"WE'VE MADE IT HOME! Whilst Long Boi was away, they made a statue of him because they missed him so much :(",
+"Thank you for returning him home, just in time for the Festive Holiday!",
+"Merry Christmas!"
 ];
 
 let dialogueIndex = 0;
@@ -46,10 +64,10 @@ function preload() {
 
 // ✓    add snow (star exercise)
 // ✓     animtae duck using arrays 
-//       add text at the bottom  , tht you click and then it switches to next sentence => its needs food to regain energy to get back for XMAS 
+// ✓       add text at the bottom  , tht you click and then it switches to next sentence => its needs food to regain energy to get back for XMAS 
 //add little food item , when clicked scene switches through transition, food item resets (if theres time, text can say well done! and then it would dissappear )
 //do 4  times on ipad (minister/ forest/ uni of alien building/derwent!) near statue)) 
-// new text - he has returned for XMAS! we can all celebrate peacefully ! merry xmas on
+// ✓  new text - he has returned for XMAS! we can all celebrate peacefully ! merry xmas on
 //music in the background that loops? OMG UNDERTALE 
 
 function setup() {
@@ -83,7 +101,7 @@ animateDuck();
 //Snow
   }
 
-  for(let i=0; i<numSnow; i++){
+  for(let i=0; i<numSnow; i++){// forms a loop so the nsow is infinite 
     fill(255)
     ellipse(snowX[i],snowY[i],6,6);
     snowY[i] += snowSpeed[i];
@@ -106,7 +124,7 @@ function animateDuck() {
     }
     currentDuck = duckImages[currentFrame];
   } else {
-    currentDuck = duckImages[0];  // idle
+    currentDuck = duckImages[0];  // index 0 is Duck1=> idle frame
   }
 }
 
@@ -130,8 +148,34 @@ function drawDialogueBox() {
   text("Click to continue…", 40, 795);
 }
 
+function mousePressed(){
+  let boxX=20;
+  let boxY= 730;
+  let boxWidth = width -30;
+  let boxHeight =55;
+
+if (mouseX > boxX && mouseX < boxX + boxWidth && mouseY > boxY && mouseY < boxY + boxHeight) {
+    // Move to the next dialogue line
+    dialogueIndex++;
+
+    // If we go past the last dialogue line, either hide the box or loop back
+    if (dialogueIndex >= dialogue.length) {
+      // To hide the dialogue box after all lines are read:
+      showDialogue = false;
+      
+      // Or to loop back to the first line:
+      // dialogueIndex = 0;
+        }
+      }
 
 
+
+    }
+  
+
+   // functioon switchScene(){ keep track of what scene you're at , ie scene0-york minster, then refer to exercise where when u enter person user it switches scene 
+
+    
 function keyPressed() {
   
   if (keyCode === LEFT_ARROW) {
@@ -145,6 +189,8 @@ function keyPressed() {
     movingRight = true; 
   }
   updateWalkingStatus();    
+
+
 }
 
 
