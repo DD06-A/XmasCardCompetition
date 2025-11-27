@@ -58,7 +58,7 @@ function preload() {
   duck1 = loadImage("assets/duck1still.png");
    duck2 = loadImage("assets/duck2.png");
     duck3 = loadImage("assets/duck3.png");
-      bg =loadImage("assets/bg.png"); // clouds, ground higher, tree green, w ornaments 
+      bg1 =loadImage("assets/bg1.png"); // clouds, ground higher, tree green, w ornaments 
   duckImages=[duck1, duck2, duck3];
     }
 
@@ -90,7 +90,7 @@ function draw() {
           //scene setup
   background(22, 39, 117);
   imageMode(CENTER);
-  image(bg,width/2,height/2,700,800)//make snow bigger, xms tree green 
+  image(bg1,width/2,height/2,700,800)//make snow bigger, xms tree green 
   image(currentDuck, duckX, duckY,150,150);
 //Duck
 updateWalkingStatus();
