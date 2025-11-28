@@ -22,7 +22,7 @@ let movingRight = false;
 //----------------
 
 let bg;
-
+let gingerbreadman
 //----------------
 
 let dialogue = [
@@ -60,6 +60,7 @@ function preload() {
     duck3 = loadImage("assets/duck3.png");
       bg1 =loadImage("assets/bg1.png"); // clouds, ground higher, tree green, w ornaments 
   duckImages=[duck1, duck2, duck3];
+  gingerbreadman = loadImage("assets/gingerbreadman.png");
     }
 
 // ✓    add snow (star exercise)
@@ -92,6 +93,8 @@ function draw() {
   imageMode(CENTER);
   image(bg1,width/2,height/2,700,800)//make snow bigger, xms tree green 
   image(currentDuck, duckX, duckY,150,150);
+  image(gingerbreadman,325,550,100,100);
+
 //Duck
 updateWalkingStatus();
 animateDuck();
@@ -155,16 +158,14 @@ function mousePressed(){
   let boxHeight =55;
 
 if (mouseX > boxX && mouseX < boxX + boxWidth && mouseY > boxY && mouseY < boxY + boxHeight) {
-    // Move to the next dialogue line
+    // dialogie index++; means to move onto the next line of text(index=text number)
     dialogueIndex++;
 
-    // If we go past the last dialogue line, either hide the box or loop back
+    // hide dialogue line 
     if (dialogueIndex >= dialogue.length) {
-      // To hide the dialogue box after all lines are read:
+      //  hide the dialogue box  when user has clicked through everything
       showDialogue = false;
       
-      // Or to loop back to the first line:
-      // dialogueIndex = 0;
         }
       }
 
