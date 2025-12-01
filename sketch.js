@@ -19,11 +19,16 @@ let frameDelay= 10; //how fast the legs switch
 let isWalking = false;
 let movingLeft = false;
 let movingRight = false;
-//----------------
-
-let bg;
-let gingerbreadman
-//----------------
+//-------------------------Scene variables-----------------
+let bg1;
+let gingerbreadman;
+ 
+let scene =0;
+let scene0; //york minster
+let scene1; //dark forest
+let scene2; //uni campus
+let scene3; //derwent xmas statue
+//-------------------------
 
 let dialogue = [
 //scene 0
@@ -61,6 +66,9 @@ function preload() {
       bg1 =loadImage("assets/bg1.png"); // clouds, ground higher, tree green, w ornaments 
   duckImages=[duck1, duck2, duck3];
   gingerbreadman = loadImage("assets/gingerbreadman.png");
+  forest = loadImage("assets/forest.jpg");
+  uniwest = loadImage("assets/uniwest.jpg");
+  derwentxmas = loadImage("assets/derwentxmas.jpg");  
     }
 
 // ✓    add snow (star exercise)
@@ -91,10 +99,10 @@ function draw() {
           //scene setup
   background(22, 39, 117);
   imageMode(CENTER);
-  image(bg1,width/2,height/2,700,800)//make snow bigger, xms tree green 
+  drawScene();//so that bg doesnt overwite everything 
   image(currentDuck, duckX, duckY,150,150);
   image(gingerbreadman,325,550,100,100);
-
+  image(forest)
 //Duck
 updateWalkingStatus();
 animateDuck();
@@ -168,11 +176,14 @@ if (mouseX > boxX && mouseX < boxX + boxWidth && mouseY > boxY && mouseY < boxY 
       
         }
       }
-
-
-
     }
-  
+//-----------------------------Actual game part(clicking items to switch the scenes)-----------------------------
+// if ( scene=== 0 && 
+  //mouseX > 325 && mouseX < 325 + 20  
+  //mouseY > 550 && mouseY < 550 + 40 {
+  // scene 1 =1;
+    
+  //}
 
    // functioon switchScene(){ keep track of what scene you're at , ie scene0-york minster, then refer to exercise where when u enter person user it switches scene 
 
@@ -191,9 +202,7 @@ function keyPressed() {
   }
   updateWalkingStatus();    
 
-
 }
-
 
 // I have to define what happens when the Key is released in order to stop te animation cycle from continuing when not moving 
 function keyReleased() {
@@ -207,3 +216,19 @@ function keyReleased() {
   
   updateWalkingStatus();    
   }
+
+
+function drawScene() { //needs boolean for the switching scenes
+  if (scene === 0) {
+    image(bg1, width/2, height/2, 700, 800);
+  }
+  else if (scene === 1) {
+    image(forest, width/2, height/2, 700, 800);
+  }
+  else if (scene === 2) {
+    image(uniwest, width/2, height/2, 700, 800);
+  }
+  else if (scene === 3) {
+    image(derwentxmas, width/2, height/2, 700, 800);
+  }
+}
