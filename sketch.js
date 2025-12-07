@@ -26,6 +26,10 @@ let  gingerbreadman;
 let showFood = true;
 
 
+let fading = false;
+let nextScene = 1; // which scene it fades INTO
+
+
 let scene =0;
 let scene0; //york minster
 let scene1; //dark forest
@@ -34,8 +38,18 @@ let scene3; //derwent xmas statue
 let currentScene= scene0;
 
 //-------------------------
+//first (scene0) food 
+let foodX = 325;
+let foodY = 550;
+let foodW = 100;
+let foodH = 100;
 
-
+//scene 1 food
+let food1;
+let food1X = 350;
+let food1Y = 400;
+let food1W = 100;
+let food1H = 100;
 
 let dialogue = [
 
@@ -73,12 +87,8 @@ let dialogue = [
 
 ];
 
-
-
 let dialogueIndex = 0;
 let showDialogue = true;
-
-
 
 function preload() {
 
@@ -89,21 +99,12 @@ function preload() {
 
   duckImages=[duck1, duck2, duck3];
   gingerbreadman = loadImage("assets/gingerbreadman.png");
+  food1=loadImage("assets/food1.png");
   forest = loadImage("assets/forest.jpg");
   uniwest = loadImage("assets/uniwest.jpg");
   derwentxmas = loadImage("assets/derwentxmas.jpg");  
 
     }
-
-
-
-// ✓    add snow (star exercise)
-// ✓     animtae duck using arrays
-// ✓       add text at the bottom  , tht you click and then it switches to next sentence => its needs food to regain energy to get back for XMAS
-//add little food item , when clicked scene switches through transition, food item resets (if theres time, text can say well done! and then it would dissappear )
-//do 4  times on ipad (minister/ forest/ uni of alien building/derwent!) near statue))
-// ✓  new text - he has returned for XMAS! we can all celebrate peacefully ! merry xmas on
-//music in the background that loops? OMG UNDERTALE
 
 
 
@@ -115,9 +116,7 @@ function setup() {
   snowX[i]=random(width)
   snowY[i]=random(-height,0)
   snowSpeed[i]=random(1,3);
-
   }
-
   noSmooth()
    textFont("Arial");
    currentDuck=duckImages[0]
@@ -131,10 +130,14 @@ function draw() {
 
   background(22, 39, 117);
   imageMode(CENTER);
-  drawScene();//so that bg doesnt overwite everything
+ if (fading) {
+  clickedFood();   // fading function
+} else {
+  drawScene();     // og background
+}
+//so that bg doesnt overwrite everything
   image(currentDuck, duckX, duckY,150,150);
   
-   
 
 //Duck
 
@@ -159,13 +162,87 @@ animateDuck();
   snowSpeed[i]=random(1,3);
 
    }
-//GingerBreadman
 if (scene === 0 && showFood) {
-  image(gingerbreadman, 325, 550, 100, 100);
+
+  imageMode(CENTER);
+  rectMode(CENTER);
+
+  // Debug hitbox to see if they click within the area
+  noFill();
+  stroke(255, 0, 0);
+  //rect(foodX, foodY, foodW, foodH);
+
+  noStroke();
+
+  // Draw the gingerbreadman
+  image(gingerbreadman, foodX, foodY, foodW, foodH);
 }
+if (scene === 1 && showFood) {
+
+    imageMode(CENTER);
+  rectMode(CENTER);
+
+  // Debug hitbox (optional)
+  noFill();
+  stroke(255, 0, 0);
+  // rect(food1X, food1Y, food1W, food1H);
+
+  noStroke();
+  // Draw the food
+  image(food1, food1X, food1Y, food1W, food1H);
+}
+}
+}
+  
+
+function clickedFood() {
+
+  // Scene we are fading INTO
+  image(forest, width / 2, height / 2, 700, 800);
+  bg1.loadPixels();
+  for (let i = 3; i < bg1.pixels.length; i += 4) {
+    if (bg1.pixels[i] > 0) {
+      bg1.pixels[i]--;   // ✅ your original fade mechanic
+    }
+  }
+
+  bg1.updatePixels();
+
+  // Draw faded image ON TOP
+  image(bg1, width / 2, height / 2, 700, 800);
+
+  // ✅ When fully faded → lock into next scene
+  if (bg1.pixels[3] <= 0) {
+    fading = false;
+    scene = nextScene;
+  }
 }
 
+function clickedFood1() {
+
+  // Scene we are fading INTO
+  image(derwentxmas, width / 2, height / 2, 700, 800);
+  forest.loadPixels();
+  for (let i = 3; i < forest.pixels.length; i += 4) {
+    if (forest.pixels[i] > 0) {
+      forest.pixels[i]--;   // ✅ your original fade mechanic
+    }
+  }
+
+  forest.updatePixels();
+
+  // Draw faded image ON TOP
+  image(forest, width / 2, height / 2, 700, 800);
+
+  // ✅ When fully faded → lock into next scene
+  if (forest.pixels[3] <= 0) {
+    fading = true;
+    scene = nextScene;
+    showFood = true;
+    fadeAlpha = 255;
+  }
 }
+
 function animateDuck() {
   if (isWalking) {
     if (frameCount % frameDelay === 0) {
@@ -184,6 +261,9 @@ function updateWalkingStatus() {//necessary for informing the code to change the
 
 }
 function drawDialogueBox() {
+  rectMode(CORNER);   // ✅ RESET from CENTER
+  imageMode(CORNER);  
+
   fill(228, 228, 237);
   noStroke();
   rect(20, 730, width - 30, 55, 10);
@@ -193,38 +273,61 @@ function drawDialogueBox() {
   text(dialogue[dialogueIndex], 40, 740, width - 80);
   textSize(14);
   text("Click to continue…", 40, 795);
-}
 
+    }
 
 
 
 
 function mousePressed(){
+        
+   if (
+    showFood &&
+    mouseX > foodX - foodW / 2 &&
+    mouseX < foodX + foodW / 2 &&
+    mouseY > foodY - foodH / 2 &&
+    mouseY < foodY + foodH / 2
+  ) {
+    console.log("✅ GINGERBREADMAN CLICKED → FADE START");
+    fading = true;
+    showFood1 = true;
+    nextScene = scene + 1;
+    return; // STOP here so dialogue doesn't also trigger
+  }
+  if (
+    scene === 1 &&
+    showFood &&
+    mouseX > food1X - food1W / 2 &&
+    mouseX < food1X + food1W / 2 &&
+    mouseY > food1Y - food1H / 2 &&
+    mouseY < food1Y + food1H / 2
+  ) {
+    console.log("✅ SCENE 1 FOOD CLICKED");
+    fading = true;
+    showFood = false;
+    nextScene = 2;
+    return;
+  }
 
-  let boxX=20;
-  let boxY= 730;
-  let boxWidth = width -30;
-  let boxHeight =55;
+  // Dialogue box click detection
+  let boxX = 20;
+  let boxY = 730;
+  let boxWidth = width - 30;
+  let boxHeight = 55;
 
-    if (mouseX > boxX && mouseX < boxX + boxWidth && 
-      mouseY > boxY && mouseY < boxY + boxHeight) {
-
-    // dialogie index++; means to move onto the next line of text(index=text number)
+  if (
+    mouseX > boxX && mouseX < boxX + boxWidth && 
+    mouseY > boxY && mouseY < boxY + boxHeight
+  ) {
 
     dialogueIndex++;
-    // hide dialogue line
 
     if (dialogueIndex >= dialogue.length) {
-
-      //  hide the dialogue box  when user has clicked through everything
-
       showDialogue = false;
-        // 1. Check if the current scene is the one where the object is clickable
-
-    
-        }
     }
+  }
 }
+    
 
 function keyPressed() {
 
