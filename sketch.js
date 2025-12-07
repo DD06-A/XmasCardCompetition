@@ -134,7 +134,7 @@ function draw() {
   drawScene();//so that bg doesnt overwite everything
   image(currentDuck, duckX, duckY,150,150);
   
-  image(forest)
+   
 
 //Duck
 
@@ -196,25 +196,10 @@ function drawDialogueBox() {
 }
 
 
-//this is a helper function to check if a point is inside a centered rectangle wh
-function pointInCenteredRect(px, py, cx, cy, w, h) {
-  return (
-    px >= cx - w/2 && px <= cx + w/2 &&
-    py >= cy - h/2 && py <= cy + h/2
-  );
-}
+
 
 
 function mousePressed(){
-  if (scene === 0 && showFood) {
-    if (
-      mouseX > 325 && mouseX < 425 &&
-      mouseY > 550 && mouseY < 650
-    ) {
-      handleGingerClick();
-      return;   // stop so dialogue doesn’t eat the click
-    }
-  }
 
   let boxX=20;
   let boxY= 730;
