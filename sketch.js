@@ -46,10 +46,10 @@ let foodH = 100;
 
 //scene 1 food
 let food1;
-let food1X = 350;
-let food1Y = 400;
-let food1W = 100;
-let food1H = 100;
+let food1X = 600;
+let food1Y = 700;
+let food1W = 50;
+let food1H = 50;
 
 let dialogue = [
 
@@ -100,7 +100,7 @@ function preload() {
   duckImages=[duck1, duck2, duck3];
   gingerbreadman = loadImage("assets/gingerbreadman.png");
   food1=loadImage("assets/food1.png");
-  forest = loadImage("assets/forest.jpg");
+  forest1 = loadImage("assets/forest1.png");
   uniwest = loadImage("assets/uniwest.jpg");
   derwentxmas = loadImage("assets/derwentxmas.jpg");  
 
@@ -198,7 +198,7 @@ if (scene === 1 && showFood) {
 function clickedFood() {
 
   // Scene we are fading INTO
-  image(forest, width / 2, height / 2, 700, 800);
+  image(forest1, width / 2, height / 2, 700, 800);
   bg1.loadPixels();
   for (let i = 3; i < bg1.pixels.length; i += 4) {
     if (bg1.pixels[i] > 0) {
@@ -222,24 +222,24 @@ function clickedFood1() {
 
   // Scene we are fading INTO
   image(derwentxmas, width / 2, height / 2, 700, 800);
-  forest.loadPixels();
-  for (let i = 3; i < forest.pixels.length; i += 4) {
-    if (forest.pixels[i] > 0) {
-      forest.pixels[i]--;   // ✅ your original fade mechanic
+  forest1.loadPixels();
+  for (let i = 3; i < forest1.pixels.length; i += 4) {
+    if (forest1.pixels[i] > 0) {
+      forest1.pixels[i]--;   // ✅ your original fade mechanic
     }
   }
 
-  forest.updatePixels();
+  forest1.updatePixels();
 
   // Draw faded image ON TOP
-  image(forest, width / 2, height / 2, 700, 800);
+  image(forest1, width / 2, height / 2, 700, 800);
 
   // ✅ When fully faded → lock into next scene
-  if (forest.pixels[3] <= 0) {
+  if (forest1.pixels[3] <= 0) {
     fading = true;
     scene = nextScene;
     showFood = true;
-    fadeAlpha = 255;
+    d
   }
 }
 
@@ -365,7 +365,7 @@ function drawScene() { //needs boolean for the switching scenes
     image(bg1, width/2, height/2, 700, 800);
   }
   else if (scene === 1) {
-    image(forest, width/2, height/2, 700, 800);
+    image(forest1, width/2, height/2, 700, 800);
   }
   else if (scene === 2) {
     image(uniwest, width/2, height/2, 700, 800);
