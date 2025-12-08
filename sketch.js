@@ -101,7 +101,7 @@ function preload() {
   gingerbreadman = loadImage("assets/gingerbreadman.png");
   food1=loadImage("assets/food1.png");
   forest1 = loadImage("assets/forest1.png");
-  uniwest = loadImage("assets/uniwest.jpg");
+  uniwest = loadImage("assets/uniwest.png");
   derwentxmas = loadImage("assets/derwentxmas.jpg");  
 
     }
