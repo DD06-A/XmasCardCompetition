@@ -53,10 +53,11 @@ let food1H = 50;
 
 //scene 2 food
 let food2;
-let food2X = 200;
-let food2Y = 600;
+let food2X = 600;
+let food2Y = 650;
 let food2W = 60;
 let food2H = 60;
+
 let dialogue = [
 
 //scene 0
@@ -82,7 +83,7 @@ let dialogue = [
 "Long boi was lost in the forest area far far away from home, but you've helped him recover!",
 "He used your help to redirect himself to the Uni campus! ",
 "We're so close to home!Just find the hidden bit of lunch a student has left  somewhere!",
-
+"~Click this dialogue box when you have found the food item~",
 
 
 //scene 3
@@ -106,6 +107,7 @@ function preload() {
   duckImages=[duck1, duck2, duck3];
   gingerbreadman = loadImage("assets/gingerbreadman.png");
   food1=loadImage("assets/food1.png");
+  food2=loadImage("assets/food2.png");
   forest1 = loadImage("assets/forest1.png");
   uniwest = loadImage("assets/uniwest.png");
   derwentxmas = loadImage("assets/derwentxmas.jpg");  
@@ -168,6 +170,8 @@ animateDuck();
   snowSpeed[i]=random(1,3);
 
    }
+  }
+  
 if (scene === 0 && showFood) {
 
   imageMode(CENTER);
@@ -196,8 +200,23 @@ if (scene === 1 && showFood) {
   noStroke();
   // Draw the food
   image(food1, food1X, food1Y, food1W, food1H);
-}
-}
+        }
+      
+ if (scene === 2 && showFood) {
+
+    imageMode(CENTER);
+  rectMode(CENTER);
+
+  // Debug hitbox (optional)
+  noFill();
+  stroke(255, 0, 0);
+  // rect(food1X, food1Y, food1W, food1H);
+
+  noStroke();
+  // Draw the food
+  image(food2, food2X, food2Y, food2W, food2H);
+        }
+    
 }
   
 
