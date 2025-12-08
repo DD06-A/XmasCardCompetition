@@ -51,6 +51,12 @@ let food1Y = 700;
 let food1W = 50;
 let food1H = 50;
 
+//scene 2 food
+let food2;
+let food2X = 200;
+let food2Y = 600;
+let food2W = 60;
+let food2H = 60;
 let dialogue = [
 
 //scene 0
@@ -197,24 +203,29 @@ if (scene === 1 && showFood) {
 
 function clickedFood() {
 
-  // Scene we are fading INTO
-  image(forest1, width / 2, height / 2, 700, 800);
-  bg1.loadPixels();
-  for (let i = 3; i < bg1.pixels.length; i += 4) {
-    if (bg1.pixels[i] > 0) {
-      bg1.pixels[i]--;   // ✅ your original fade mechanic
+  // choose correct old/new scenes
+  let oldImg = scene === 0 ? bg1 : forest1;
+  let newImg = scene === 0 ? forest1 : uniwest;
+
+  // draw the next scene in full
+  image(newImg, width / 2, height / 2, 700, 800);
+
+  oldImg.loadPixels();
+  for (let i = 3; i < oldImg.pixels.length; i += 4) {
+    if (oldImg.pixels[i] > 0) {
+      oldImg.pixels[i] -= 3;   // faster fade so it’s smooth
     }
   }
+  oldImg.updatePixels();
 
-  bg1.updatePixels();
+  // draw the fading overlay
+  image(oldImg, width / 2, height / 2, 700, 800);
 
-  // Draw faded image ON TOP
-  image(bg1, width / 2, height / 2, 700, 800);
-
-  // ✅ When fully faded → lock into next scene
-  if (bg1.pixels[3] <= 0) {
+  // when faded → finish
+  if (oldImg.pixels[3] <= 0) {
     fading = false;
     scene = nextScene;
+    showFood = true;
   }
 }
 
@@ -239,7 +250,7 @@ function clickedFood1() {
     fading = true;
     scene = nextScene;
     showFood = true;
-    d
+    
   }
 }
 
