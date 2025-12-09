@@ -222,31 +222,46 @@ if (scene === 1 && showFood) {
 
 function clickedFood() {
 
-  // choose correct old/new scenes
-  let oldImg = scene === 0 ? bg1 : forest1;
-  let newImg = scene === 0 ? forest1 : uniwest;
+  // Pick the correct "from" and "to" images
+  let fromImage;
+  let toImage;
 
-  // draw the next scene in full
-  image(newImg, width / 2, height / 2, 700, 800);
+  if (scene === 0) {
+    fromImage = bg1;
+    toImage = forest1;
+  } 
+  else if (scene === 1) {
+    fromImage = forest1;
+    toImage = uniwest;
+  } 
+  else if (scene === 2) {
+    fromImage = uniwest;
+    toImage = derwentxmas;
+  }
 
-  oldImg.loadPixels();
-  for (let i = 3; i < oldImg.pixels.length; i += 4) {
-    if (oldImg.pixels[i] > 0) {
-      oldImg.pixels[i] -= 3;   // faster fade so it’s smooth
+  // Draw the new scene fully
+  image(toImage, width/2, height/2, 700, 800);
+
+  // Fade out the old scene
+  fromImage.loadPixels();
+  for (let i = 3; i < fromImage.pixels.length; i += 4) {
+    if (fromImage.pixels[i] > 0) {
+      fromImage.pixels[i] -= 4;  // fade speed
     }
   }
-  oldImg.updatePixels();
+  fromImage.updatePixels();
 
-  // draw the fading overlay
-  image(oldImg, width / 2, height / 2, 700, 800);
+  // Draw the fading overlay
+  image(fromImage, width/2, height/2, 700, 800);
 
-  // when faded → finish
-  if (oldImg.pixels[3] <= 0) {
+  // When finished fading
+  if (fromImage.pixels[3] <= 0) {
     fading = false;
     scene = nextScene;
     showFood = true;
   }
 }
+
 
 function clickedFood1() {
 
