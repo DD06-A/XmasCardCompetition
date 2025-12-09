@@ -110,7 +110,7 @@ function preload() {
   food2=loadImage("assets/food2.png");
   forest1 = loadImage("assets/forest1.png");
   uniwest = loadImage("assets/uniwest.png");
-  derwentxmas = loadImage("assets/derwentxmas.jpg");  
+  derwentxmas = loadImage("assets/derwentxmas.png");  
 
     }
 
@@ -255,10 +255,22 @@ function clickedFood1() {
   forest1.loadPixels();
   for (let i = 3; i < forest1.pixels.length; i += 4) {
     if (forest1.pixels[i] > 0) {
-      forest1.pixels[i]--;   // ✅ your original fade mechanic
+      forest1.pixels[i]--;   // 
     }
   }
 
+function clickedFood2() {
+  newSceneImage = derwentxmas;  
+
+    image(derwentxmas, width / 2, height / 2, 700, 800);
+  forest1.loadPixels();
+  for (let i = 3; i < forest1.pixels.length; i += 4) {
+    if (forest1.pixels[i] > 0) 
+      forest1.pixels[i]--;   {
+                  // the image you are fading FROM
+    }}}
+
+  
   forest1.updatePixels();
 
   // Draw faded image ON TOP
@@ -338,6 +350,20 @@ function mousePressed(){
     nextScene = 2;
     return;
   }
+  if (
+  scene === 2 &&
+  showFood &&
+  mouseX > food2X - food2W / 2 &&
+  mouseX < food2X + food2W / 2 &&
+  mouseY > food2Y - food2H / 2 &&
+  mouseY < food2Y + food2H / 2
+) {
+  console.log("✅ SCENE 2 FOOD CLICKED");
+  fading = true;
+  showFood = false;
+  nextScene = 3;    
+  return;
+}
 
   // Dialogue box click detection
   let boxX = 20;
